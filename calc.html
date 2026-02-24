@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<head>
+    <meta name="UTF-8">
+    <meta name="viewport" content="width-device-width, initial-scale=1.0"/>
+    <title>Focus Hub</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" 
+    rel="stylesheet"/>
+    <link rel="stylesheet" href="calc.css">
+</head>
+
+<body>
+<div class="app">
+    <header>
+        <h1>Focus Hub</h1>
+        <p>Pomodoro &bull; Tasks &bull; Calculator</p>
+    </header>
+    <div class="grid">
+
+        <!---Pomodoro--->
+        <div class="card pomodoro">
+            <div class="card-title">Pomodoro</div>
+            <div class="pomodoro-modes">
+                <button class="mode-btn active" onclick="setMode('focus')">Focus</button>
+                <button class="mode-btn" onclick="setMode('short')">Short Break</button>
+                <button class="mode-btn" onclick="setMode('long')">Long Break</button>
+            </div>
+        <div class="timer-dsiplay">
+            <div class="timer-ring">
+                <svg width="180" height="180" viewBox="0 0 180 180">
+            <defs>
+              <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" style="stop-color:#ff5f3a"/>
+                <stop offset="100%" style="stop-color:#ffb347"/>
+              </linearGradient>
+            </defs>
+            <circle class="bg-ring" cx="90" cy="90" r="82"/>
+            <circle class="progress-ring" id="progressRing" cx="90" cy="90" r="82"
+              stroke-dasharray="515" stroke-dashoffset="0"/>
+          </svg>
+          <div class="timer-time" id="timerDisplay">25:00</div>
+        </div>
+        <div class="timer-label" id="modeLabel">Focus Session</div>
+        <div class="pomodoro-count" id="pomCount">🍅 0 sessions completed</div>
+      </div>
+      <div class="timer-controls">
+        <button class="btn-primary" id="startBtn" onclick="toggleTimer()">START</button>
+        <button class="btn-secondary" onclick="resetTimer()">RESET</button>
+            </div>
+        </div>
+
+    <!---To Do List--->
+    <div class="card todo">
+        <div class="card-title">To-Do List</div>
+        <div class="todo-input-row">
+            <input class="todo-input" id="todoInput" type="text" placeholder="Add a new task..." maxlength="100"
+            onkeydown="if(event.key==='enter')addTodo()"/>
+        <button class="btn-add" onclick="addTodo()">+</button>
+        </div>
+        <div class="todo-filters">
+            <button class="filter-btn active" onclick="setFilter('all',this)">All</button>
+            <button class="filter-btn" onclick="setFilter('active',this)">Active</button>
+            <button class="filter-btn" onclick="setFilter('done',this)">Done</button>
+        </div>
+        <ul class="todo-list" id="todo-list"></ul>
+        <div class="todo-footer">
+            <span class="todo-count" id="todo-count">0 items</span>
+            <button class="clear-done" onclick="clearDone()">Clear Completed</button>
+        </div>
+    </div>
+
+    <!---Calculator--->
+    <div class="card calculator">
+        <div class="card-title">Calculator</div>
+        <div class="calc-display">
+            <div class="calc-expression" id="calcExpr"></div>
+            <div class="calc-value" id="calcVal">0</div>
+        </div>
+
+        <div class="calc-buttons">
+            <button class="calc-btn clear" onclick="calcClear()">AC</button>
+            <button class="calc-btn clear" onclick="calcDel()">⌫</button>
+            <button class="calc-btn operator" onclick="calcPercent()">%</button>
+            <button class="calc-btn operator" onclick="calcInput('/')">÷</button>
+            <button class="calc-btn" onclick="calcInput('7')">7</button>
+            <button class="calc-btn" onclick="calcInput('8')">8</button>
+            <button class="calc-btn" onclick="calcInput('9')">9</button>
+            <button class="calc-btn operator" onclick="calcInput('*')">×</button>
+            <button class="calc-btn" onclick="calcInput('4')">4</button>
+            <button class="calc-btn" onclick="calcInput('5')">5</button>
+            <button class="calc-btn" onclick="calcInput('6')">6</button>
+            <button class="calc-btn operator" onclick="calcInput('-')">−</button>
+            <button class="calc-btn" onclick="calcInput('1')">1</button>
+            <button class="calc-btn" onclick="calcInput('2')">2</button>
+            <button class="calc-btn" onclick="calcInput('3')">3</button>
+            <button class="calc-btn operator" onclick="calcInput('+')">+</button>
+            <button class="calc-btn span2" onclick="calcInput('0')">0</button>
+            <button class="calc-btn" onclick="calcInput('.')">.</button>
+            <button class="calc-btn equals" onclick="calcEquals()">=</button>
+        </div>
+    </div>
+</div>
+
+
+    <div class="notif" id="notif"></div>
+
+    <script src="productivity-hub.js"></script>
+</body>
+</html>
