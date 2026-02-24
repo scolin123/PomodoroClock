@@ -197,3 +197,39 @@ header p{
     justify-content: center;
 }
 
+.btn-primary{
+    padding: 12px 32px;
+
+    background: var(--accent);
+    border:none;
+    color: #fff;
+    font-family:fantasy ;
+    font-size: 18px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s;
+    box-shadow: 0 4px 20px rgba(255,95,58,0.3);
+}
+
+.btn-primary:hover{
+    transform: translateY(-2px);
+    box-shadow: 0 6px 28px rgba(255,95,58,0.4);
+}
+
+.btn-secondary{
+    padding:12px 20px;
+    background: var(--surface2);
+    border:1px solid var(--border);
+    color: var(--muted);
+    font-family: 'Bebas Neue',sans-serif;
+    font-size: 18px;
+    letter-spacing: 2px;
+    border-radius: 10px;
+    cursor:pointer;
+    transition: all 0.2s;
+}
+
+.btn-secondary:hover{
+    border-color: var(--accent);
+    color: var(--accent);
+}
