@@ -68,3 +68,70 @@ header p{
     text-transform: uppercase;
     margin-top: 6px;
 }
+
+
+.grid{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto;
+    gap: 20px;
+}
+
+.card{
+    background: var(--surface);
+    border:1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px;
+    position: relative;
+    overflow: hidden;
+}
+
+.card::before{
+    content:'';
+    position: absolute;
+    top: 0; left: 0; right:0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--accent),transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.card:hover::before{
+    opacity:1;
+}
+
+.card-title{
+    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+    font-size: 20px;
+    letter-spacing: 3px;
+    color: var(--muted);
+    margin-bottom: 24px;
+    text-transform: uppercase;
+}
+
+/* ---Pomodoro--- */
+.pomodoro{
+    grid-column: 1;
+    grid-row:1;
+}
+
+.pomodoro-modes{
+    display:flex;
+    gap:8px;
+    margin-bottom: 28px;
+}
+
+.mode-btn{
+    flex:1;
+    padding:8px;
+    border:1px solid var(--border);
+    background: transparent;
+    color: var(--muted);
+    font-family: 'DM Mono',monospace;
+    font-size:11px;
+    letter-spacing: 1px;
+    border-radius: 8px;
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: all 0.2s;
+}
