@@ -142,3 +142,58 @@ header p{
     color:#fff;
 }
 
+.timer-display{
+    text-align: center;
+    margin: 12px 0 28px;
+}
+
+.timer-ring{
+    position: relative;
+    width: 180px;
+    height: 180px;
+    margin: 0 auto 20px;
+}
+
+.timer-ring svg{
+    transform: rotate(-90deg);
+}
+
+.timer-ring .bg-ring{
+    fill: none;
+    stroke: var(--green);
+    stroke-width: 4;
+}
+
+.timer-ring .progress-ring{
+    fill: none;
+    stroke: url(#ringGrad);
+    stroke-width: 4;
+    stroke-linecap: round;
+    transition: stroke-dashoffset 1s linear;
+}
+
+.timer-time{
+    position: absolute;
+    top: 50%; 
+    left:50%;
+    transform: translate(-50%,-50%);
+    font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+    font-size: 52px;
+    letter-spacing: 2px;
+    color:var(--text);
+    line-height: 1;
+}
+
+.timer-label{
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    color: var(--green);
+    margin-top:4px;
+}
+
+.timer-controls{
+    display: flex;
+    gap:10px;
+    justify-content: center;
+}
+
