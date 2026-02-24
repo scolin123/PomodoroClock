@@ -529,7 +529,7 @@ header p{
     border-color: rgba(255,179,71,0.2);
 }
 
-.calc.btn.equals{
+.calc-btn.equals{
     background: var(--accent);
     border-color: var(--accent);
     color: #fff;
@@ -550,3 +550,41 @@ header p{
     grid-column: span 2;
 }
 
+/*--Notification*/
+
+.notif{
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: var(--accent);
+    border-radius: 12px;
+    padding: 14px 22px;
+    font-family: 'DM Mono',monospace;
+    font-size: 13px;
+    color: #fff;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.4s ease;
+    z-index: 9999;
+    pointer-events: none;
+}
+
+.notif.show{
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media (max-width:720px){
+    .grid{
+        grid-template-columns: 1fr;
+    }
+    .todo {
+    grid-column: 1;
+    grid-row: auto;}
+    .calculator{
+        grid-column: 1;
+        grid-row: auto;
+    }
+}

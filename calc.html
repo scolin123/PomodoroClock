@@ -53,7 +53,7 @@
         <div class="card-title">To-Do List</div>
         <div class="todo-input-row">
             <input class="todo-input" id="todoInput" type="text" placeholder="Add a new task..." maxlength="100"
-            onkeydown="if(event.key==='enter')addTodo()"/>
+            onkeydown="if(event.key==='Enter')addTodo()"/>
         <button class="btn-add" onclick="addTodo()">+</button>
         </div>
         <div class="todo-filters">
@@ -61,9 +61,9 @@
             <button class="filter-btn" onclick="setFilter('active',this)">Active</button>
             <button class="filter-btn" onclick="setFilter('done',this)">Done</button>
         </div>
-        <ul class="todo-list" id="todo-list"></ul>
+        <ul class="todoList" id="todoList"></ul>
         <div class="todo-footer">
-            <span class="todo-count" id="todo-count">0 items</span>
+            <span class="todoCount" id="todoCount">0 items</span>
             <button class="clear-done" onclick="clearDone()">Clear Completed</button>
         </div>
     </div>
@@ -103,6 +103,6 @@
 
     <div class="notif" id="notif"></div>
 
-    <script src="productivity-hub.js"></script>
+    <script src="calc.js"></script>
 </body>
 </html>
